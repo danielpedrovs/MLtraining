@@ -1,0 +1,20 @@
+Model Structure (3 layers)
+Inputs (2)
+ ↓
+Hidden layer (2 neurons)
+ ↓
+Output (1 neuron)
+
+
+Model Structure (3 layers)
+Inputs (2)
+ ↓
+Hidden layer (2 neurons)
+ ↓
+Output (1 neuron)
+
+What You’ll Build
+
+A tiny neural network:
+
+Input → Hidden Layer → Output

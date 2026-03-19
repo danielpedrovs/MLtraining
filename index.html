@@ -1,0 +1,15 @@
+import { runApp } from "./engine/MainEng.js";
+
+const inputBox = document.getElementById("input");
+const chat = document.getElementById("chat");
+
+function sendMessage() {
+  const userText = inputBox.value;
+
+  const response = runApp(userText);
+
+  chat.innerHTML += `<div>User: ${userText}</div>`;
+  chat.innerHTML += `<div>AI: ${response}</div>`;
+
+  inputBox.value = "";
+}

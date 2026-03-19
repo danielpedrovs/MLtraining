@@ -1,0 +1,23 @@
+{
+  "intents": {
+    "paintQuantity": {
+      "keywords": ["paint", "painting", "decorate", "decorating", "wall", "walls"],
+      "phrases": ["paint a room", "decorate a wall"]
+    },
+    "costEstimate": {
+      "keywords": ["price", "cost", "quote"],
+      "phrases": ["how much", "price for"]
+    },
+    "timeEstimate": {
+      "keywords": ["time", "long", "duration"],
+      "phrases": ["how long"]
+    },
+    "greeting": {
+      "keywords": ["hello", "hi"]
+    },
+    
+    "dimensions": {
+      "keywords": ["1", "2", "3", "4","5"]
+    }
+  }
+}

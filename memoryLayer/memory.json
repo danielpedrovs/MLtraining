@@ -1,0 +1,35 @@
+{
+  "associations": {
+    "paint": {
+      "paintQuantity": 2
+    },
+    "wall": {
+      "paintQuantity": 2
+    },
+    "price": {
+      "costEstimate": 3
+    },
+    "cost": {
+      "costEstimate": 3
+    },
+    "how": {
+      "costEstimate": 1
+    },
+    "much": {
+      "costEstimate": 1
+    },
+    "long": {
+      "timeEstimate": 2
+    },
+    "time": {
+      "timeEstimate": 2
+    },
+    "hello": {
+      "greeting": 2
+    }
+  },
+  "lastActivation": [],
+  "context": {
+    "lastIntent": "unknown"
+  }
+}
