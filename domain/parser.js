@@ -17,8 +17,8 @@ export function extractDimensions(text){
   let match = text.match(/(\d+(\.\d+)?)\s*x\s*(\d+(\.\d+)?)/);
 
   if(match){
-    dims.width = parseFloat(match[1]);
-    dims.height = parseFloat(match[3]);
+   dims.width = parseFloat(match[1]);
+dims.length = parseFloat(match[3]);
     return dims;
   }
 
@@ -27,7 +27,7 @@ export function extractDimensions(text){
 
   if(match){
     dims.width = parseFloat(match[1]);
-    dims.height = parseFloat(match[3]);
+dims.length = parseFloat(match[3]);
     return dims;
   }
 
@@ -35,8 +35,8 @@ export function extractDimensions(text){
   match = text.match(/(\d+(\.\d+)?)\s*meters?\s*wide\s*and\s*(\d+(\.\d+)?)\s*meters?\s*high/);
 
   if(match){
-    dims.width = parseFloat(match[1]);
-    dims.height = parseFloat(match[3]);
+ dims.width = parseFloat(match[1]);
+dims.length = parseFloat(match[3]);
     return dims;
   }
 

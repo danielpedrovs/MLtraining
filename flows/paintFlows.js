@@ -40,7 +40,8 @@ export function handlePaintFlow(message, session) {
   const response = paintService(ctx);
 
   // 🔹 STEP 5: reset flow (CRITICAL)
-  session.dimensions = null;
+ session.includeCeiling = null;
+session.activeFlow = null;
   session.includeCeiling = null;
   session.activeFlow = null;
 

@@ -3,37 +3,40 @@ export function calculatePaint({
   length,
   height,
   walls,
-  includeCeiling
+  includeCeiling = true
 }) {
-  // defaults
+
+  // 🔹 normalize inputs
   width = Number(width);
   length = Number(length) || width;
   height = Number(height) || 2.4;
 
   if (!width || !height) {
-    return {
-      error: "Invalid dimensions"
-    };
+    return { error: "Invalid dimensions" };
   }
 
-  let wallsArea;
+  // 🔹 calculate wall area (supports custom walls)
+  let wallArea;
 
   if (typeof walls === "number") {
-    wallsArea = width * height * walls;
+    wallArea = width * height * walls;
   } else {
     const perimeter = 2 * (width + length);
-    wallsArea = perimeter * height;
+    wallArea = perimeter * height;
   }
 
+  // 🔹 ceiling
   const ceilingArea = includeCeiling ? width * length : 0;
 
-  const totalArea = wallsArea + ceilingArea;
+  // 🔹 total
+  const totalArea = wallArea + ceilingArea;
 
+  // 🔹 paint calculation
   const coverage = 10; // m² per litre
   const litresPerCoat = totalArea / coverage;
 
   return {
-    wallsArea,
+    wallArea,
     ceilingArea,
     totalArea,
     litresPerCoat

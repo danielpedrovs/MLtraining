@@ -1,13 +1,18 @@
-import { handlePaintFlow } from "../flows/paintFlows.js";
 import { calculatePaint } from "../domain/calculator.js";
-import { session } from "../core/session.js";
 import { buildResponse } from "../brain/language/responsebuilder.js";
 import { knowledge } from "../data/knowledge.js";
 
 export function paintService(ctx) {
 
+  // ✅ Guard (missing data)
+  if (!ctx.dimensions) {
+    return {
+      response: "Tell me the room size (e.g. 3m x 4m x 2.4m).",
+      missing: "dimensions"
+    };
+  }
 
-
+  // ✅ Safe destructuring
   const { width, length, height } = ctx.dimensions;
 
   const result = calculatePaint({
@@ -17,13 +22,12 @@ export function paintService(ctx) {
     includeCeiling: ctx.includeCeiling ?? true
   });
 
-  let litersinResponse = result.litresPerCoat.toFixed(1);
+  const litres = result.litresPerCoat.toFixed(1);
 
-  return buildResponse(
+  // ✅ Final response
+ return {
+  response: buildResponse(
     knowledge.paintQuantity.responses.result,
     { litres }
-  );
-
-  
+  )}
 }
-

@@ -23,7 +23,8 @@ export const handlers = {
 
   costEstimate: (ctx) => costService(ctx),
 
-  timeEstimate: () => responses.timeEstimate,
+ timeEstimate: () => 
+  knowledge.timeEstimate.responses.result,
 
   peelingPaint: () => responses.peelingPaint,
 

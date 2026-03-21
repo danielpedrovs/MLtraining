@@ -27,6 +27,13 @@ if (text.includes("time") || text.includes("how long")) {
   ctx.intent = "timeEstimate";
   return ctx;
 }
+if (scores.length > 1) {
+  const diff = scores[0].score - scores[1].score;
+
+  if (diff < 0.5) {
+    return scores[0].intent; // accept best anyway
+  }
+}
 
   ctx.intent = top.intent;
   return ctx;

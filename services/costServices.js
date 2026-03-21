@@ -1,33 +1,41 @@
-import {
-  extractDimensions,
-  extractRatePerSquareMeter
-} from "../domain/parser.js";
+import { calculatePaint } from "../domain/calculator.js";
+import { estimateLabourCost, formatMoney, getDefaultRatePerM2 } from "../domain/costLibrary.js";
+import { buildResponse } from "../brain/language/responsebuilder.js";
+import { knowledge } from "../data/knowledge.js";
 
-import {
-  estimateLabourCost,
-  formatMoney,
-  getDefaultRatePerM2
-} from "../domain/costLibrary.js";
+export function costService(ctx) {
 
-export function costService(message) {
-  let dims = extractDimensions(message);
-
-  if (!dims) {
-    return "Please provide dimensions (e.g. 4m x 3m)";
+  if (!ctx.dimensions) {
+    return {
+      response: "Tell me the room size first (e.g. 3 by 4).",
+      missing: "dimensions"
+    };
   }
 
-  let width = dims.width;
-  let height = dims.height || 2.4;
-  let walls = dims.walls || 1;
+  const result = calculatePaint({
+    ...ctx.dimensions,
+    includeCeiling: ctx.includeCeiling ?? true
+  });
 
-  let area = width * height * walls;
+  if (result.error) {
+    return { response: result.error };
+  }
 
-  let rate = extractRatePerSquareMeter(message) || getDefaultRatePerM2();
-  let total = estimateLabourCost(area, rate);
+  // 🔹 use shared domain output
+  const area = result.totalArea;
 
-  return `Estimated labour cost:
+  const rate = ctx.ratePerM2 || getDefaultRatePerM2();
 
-area: ${area.toFixed(1)} m²  
-rate: ${formatMoney(rate)} per m²  
-total: ${formatMoney(total)}`;
+  const total = estimateLabourCost(area, rate);
+
+  return {
+    response: buildResponse(
+      knowledge.costEstimate?.responses?.result || 
+      ["Estimated labour cost is {total}."],
+      {
+        total: formatMoney(total),
+        rate
+      }
+    )
+  };
 }

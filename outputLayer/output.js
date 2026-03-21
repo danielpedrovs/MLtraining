@@ -1,4 +1,7 @@
 import { language } from "../brain/language/language.js";
+import { buildResponse } from "../brain/language/responsebuilder.js";
+import { knowledge } from "../data/knowledge.js";
+
 
 function random(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
@@ -17,7 +20,14 @@ export function outputLayer(ctx) {
 
   // 🔹 unknown handling
  if (ctx.intent === "unknown") {
-  const part1 = buildResponse(knowledge.unknown.responses);
+const part1 = buildResponse(
+  knowledge?.unknown?.responses || ["Sorry, I didn't catch that."]
+);
+
+if (ctx.input.original === "__idle_help__") {
+  return "Would you like help with anything else?";
+}
+
   const part2 = buildResponse(knowledge.unknown.help);
 
   return `${part1} ${part2}`;
@@ -28,13 +38,6 @@ export function outputLayer(ctx) {
     response += ` ${random(language.suggestions)} '3 by 4'.`;
   }
 
- 
-
-
-
-if (ctx.intent === "paintQuantity" && !ctx.dimensions) {
-  ctx.response += ` ${random(language.suggestions)} '3 by 4'.`;
-}
 
  return response;
 }
