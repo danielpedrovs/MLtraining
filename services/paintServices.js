@@ -17,5 +17,10 @@ export function paintService(ctx) {
     includeCeiling: ctx.includeCeiling ?? true
   });
 
-  return `You need about ${result.litresPerCoat.toFixed(1)} litres per coat.`;
+  let litersinResponse = result.litresPerCoat.toFixed(1);
+
+  return `You need about ${litersinResponse} litres per coat.`;
+
+  
 }
+

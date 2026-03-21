@@ -6,6 +6,8 @@ const patterns = JSON.parse(
 );
 
 export function thinkingLayer(memory, ctx) {
+
+  
   const scores = {};
   const { intents } = patterns;
 
@@ -65,6 +67,10 @@ export function thinkingLayer(memory, ctx) {
     });
   }
 
+  if (knowledge.smallTalk.keywords.some(k => text.includes(k))) {
+  scores["smallTalk"] = (scores["smallTalk"] || 0) + 5;
+}
+
   // 🔹 SORT SCORES
   ctx.scores = Object.entries(scores)
     .map(([intent, score]) => ({ intent, score }))
@@ -74,6 +80,12 @@ export function thinkingLayer(memory, ctx) {
   console.log("TOKENS:", tokens);
   console.log("SIGNAL:", ctx.signal);
   console.log("SCORES:", ctx.scores);
+
+  const session = memory.getContext("session");
+
+if (session && Object.keys(session).length > 0) {
+  return ctx; // skip confirmation
+}
 
   return ctx;
 }

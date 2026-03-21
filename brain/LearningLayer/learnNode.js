@@ -1,40 +1,23 @@
-import { getLastState } from "./engine/MainEng.js";
-import { learningLayer } from "./brain/LearningLayer/learning.js";
-
-
-function learningLayer(memory, feedback) {
-  const last = memory.getLastActivation();
-
-  last.forEach(node => {
-    memory.updateStrength("cost", node, feedback * 0.5);
-  });
-}
-
-const state = getLastState();
-
-const stopWords = ["the", "a", "to", "is", "and"];
-
-ctx.tokens.forEach(token => {
-  if (stopWords.includes(token)) return;
-
-  memory.updateStrength(token, ctx.intent, reward);
-});
-
-learningLayer(memory, state.nodes, +1); // positive feedback
 
 export function learnNode(ctx, memory) {
   const reward = ctx.feedback ?? 1;
 
-  // if unknown → skip (no learning yet)
-  if (ctx.intent === "unknown") return ctx;
+  if (!ctx.intent || ctx.intent === "unknown") return ctx;
 
-  const stopWords = ["the", "a", "to", "is", "and"];
+  const stopWords = ["the", "a", "to", "is", "and", "how", "what", "i", "you"];
 
-  ctx.tokens.forEach(token => {
-    if (stopWords.includes(token)) return;
-
+  // Learn tokens
+  for (const token of ctx.tokens || []) {
+    if (stopWords.includes(token)) continue;
+if (token.length < 3) continue; // 🔥 avoid noise
     memory.updateStrength(token, ctx.intent, reward);
-  });
+  }
+
+  // Learn full phrase (VERY valuable)
+ const phrase = ctx.input?.original?.toLowerCase();
+  if (phrase && phrase.length < 100) {
+    memory.updateStrength(phrase, ctx.intent, reward * 2);
+  }
 
   return ctx;
 }

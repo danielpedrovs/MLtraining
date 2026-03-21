@@ -12,9 +12,6 @@
     "cost": {
       "costEstimate": 3
     },
-    "how": {
-      "costEstimate": 1
-    },
     "much": {
       "costEstimate": 1
     },
@@ -30,11 +27,11 @@
   },
   "lastActivation": [],
   "context": {
-    "lastIntent": "timeEstimate",
-    "lastTopic": "timeEstimate",
-    "turnCount": 193,
+    "lastIntent": "smallTalk",
+    "lastTopic": "smallTalk",
+    "turnCount": 614,
     "askedName": true,
     "confirmingIntent": true,
-    "userName": "Hi"
+    "userName": "Daniel"
   }
 }

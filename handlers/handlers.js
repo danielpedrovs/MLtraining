@@ -11,7 +11,7 @@ export const handlers = {
 
   greeting: () => responses.greeting,
 
-  colour_suggestion: (ctx) => handleColourFlow(ctx),
+   colourAdvice: (ctx) => handleColourFlow(ctx.input.original),
 
   paintQuantity: (ctx) => paintService(ctx),
 

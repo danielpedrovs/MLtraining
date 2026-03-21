@@ -9,11 +9,21 @@ export function handlerNode(ctx, memory, handlers) {
     finalIntent = lastTopic;
   }
 
-  // ✅ SHORT MESSAGE FOLLOW-UP
-  if (ctx.input.tokens.length <= 2 && lastTopic) {
+ const topScore = ctx.scores?.[0]?.score || 0;
+const isWeak = topScore < 2;
+
+// Only fallback if:
+// - weak intent
+// - AND input looks like continuation (numbers, short, no keywords)
+
+const isShort = ctx.input.tokens.length <= 2;
+const hasNumbers = ctx.input.tokens.some(t => !isNaN(t));
+
+if ((isWeak && isShort) || hasNumbers) {
+  if (lastTopic) {
     finalIntent = lastTopic;
   }
-
+}
   // ✅ SENTIMENT
   if (ctx.sentiment && lastTopic) {
     const intentKey = `${lastTopic}_${ctx.sentiment}`;
@@ -27,6 +37,15 @@ export function handlerNode(ctx, memory, handlers) {
     console.error("❌ HANDLER CORRUPTION:", finalIntent);
     finalIntent = "unknown";
   }
+
+  const lastIntent = memory.getContext("lastIntent");
+
+// 🔹 If input has dimensions → force relevant intent
+if (ctx.hasDimensions && lastIntent) {
+  if (["paintQuantity", "costEstimate", "timeEstimate"].includes(lastIntent)) {
+    ctx.intent = lastIntent;
+  }
+}
 
   // ✅ assign ONLY here
   ctx.intent = finalIntent;

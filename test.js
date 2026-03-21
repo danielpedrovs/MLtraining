@@ -7,14 +7,18 @@ const memory = new GraphMemory();
 const tests = [
    "hello",
    "Daniel",
-  "how much to paint a room",
+  "I want to know how much paint do i need to paint a room?",
   "3 by 4",
-  "no time estimation",
-  "colour suggestions",
-  "how long does it take",
-  "hello", "decorate","Hi", 
-  "3 by 4", "paint a room 3 by 4", 
+  "I want time estimative to paint a room  3 by 4",
+  " 3 by 4",
+  "I need some colour suggestions",
+  "bedroom",
+  "how long does it take to paint this",
+  "hello", " I want to decorate my son's bedroom",
+  " its 4 walls 5 by 2.4",
+  "hi",
   "how are you doing?", 
+  "I have crack in my wall",
 ];
 
 tests.forEach(input => {

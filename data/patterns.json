@@ -7,7 +7,7 @@
 
     "costEstimate": {
       "keywords": ["price", "cost", "quote"],
-      "phrases": ["how much", "price for"]
+      "phrases": ["much", "price for"]
     },
 
     "timeEstimate": {

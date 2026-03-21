@@ -21,6 +21,13 @@ export function intentNode(ctx) {
     return ctx;
   }
 
+  const text = ctx.input.clean;
+
+if (text.includes("time") || text.includes("how long")) {
+  ctx.intent = "timeEstimate";
+  return ctx;
+}
+
   ctx.intent = top.intent;
   return ctx;
 }
