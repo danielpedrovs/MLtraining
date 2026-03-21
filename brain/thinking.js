@@ -12,10 +12,20 @@ export function thinkingLayer(memory, ctx) {
   const tokens = ctx.input.tokens.map(t => t.toLowerCase());
   const text = ctx.input.clean;
 
-  // 🔥 detect negative intent early
-  const isNegative = tokens.includes("no") || tokens.includes("not");
+  // 🔹 SIGNAL DETECTION (centralised)
+  const { positive, negative } = knowledge;
 
-  let matchedIntent = false;
+  ctx.signal = null;
+
+  if (tokens.some(t => positive.keywords.includes(t))) {
+    ctx.signal = "positive";
+  }
+
+  if (tokens.some(t => negative.keywords.includes(t))) {
+    ctx.signal = "negative";
+  }
+
+  const isNegative = ctx.signal === "negative";
 
   // 🔹 KEYWORD SCORING
   tokens.forEach(token => {
@@ -23,51 +33,36 @@ export function thinkingLayer(memory, ctx) {
       const keywords = intents[intent].keywords || [];
 
       if (keywords.includes(token)) {
-        let value = 2;
-
-        if (isNegative) value = -2; // invert meaning
+        const value = isNegative ? -2 : 2;
 
         scores[intent] = (scores[intent] || 0) + value;
-        matchedIntent = true;
       }
     }
 
-    // 🔹 LEARNING (WEAK INFLUENCE)
+    // 🔹 LEARNING (local influence only)
     const associations = memory.getAssociations(token) || {};
 
     for (const intent in associations) {
-      if (matchedIntent) {
-        scores[intent] =
-          (scores[intent] || 0) + associations[intent] * 0.2;
-      }
+      scores[intent] =
+        (scores[intent] || 0) + associations[intent] * 0.2;
     }
   });
 
-  // 🔹 PHRASE DETECTION (STRONGER SIGNAL)
+  // 🔹 PHRASE DETECTION (more precise)
   for (const intent in intents) {
     const phrases = intents[intent].phrases || [];
 
     phrases.forEach(phrase => {
-      if (text.includes(phrase)) {
-        let value = 3;
+      const words = phrase.split(" ");
 
-        if (isNegative) value = -3;
+      const match = words.every(w => tokens.includes(w));
+
+      if (match) {
+        const value = isNegative ? -3 : 3;
 
         scores[intent] = (scores[intent] || 0) + value;
-        matchedIntent = true;
       }
     });
-  }
-
-  // 🔥 SENTIMENT (optional but useful)
-  const { positive, negative } = knowledge;
-
-  if (tokens.some(t => positive.keywords.includes(t))) {
-    ctx.sentiment = "positive";
-  }
-
-  if (tokens.some(t => negative.keywords.includes(t))) {
-    ctx.sentiment = "negative";
   }
 
   // 🔹 SORT SCORES
@@ -75,8 +70,9 @@ export function thinkingLayer(memory, ctx) {
     .map(([intent, score]) => ({ intent, score }))
     .sort((a, b) => b.score - a.score);
 
-  // 🔹 DEBUG (optional — remove later)
+  // 🔹 DEBUG
   console.log("TOKENS:", tokens);
+  console.log("SIGNAL:", ctx.signal);
   console.log("SCORES:", ctx.scores);
 
   return ctx;
