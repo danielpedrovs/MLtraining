@@ -1,12 +1,12 @@
 import { handlePaintFlow } from "../flows/paintFlows.js";
 import { calculatePaint } from "../domain/calculator.js";
 import { session } from "../core/session.js";
+import { buildResponse } from "../brain/language/responsebuilder.js";
+import { knowledge } from "../data/knowledge.js";
 
 export function paintService(ctx) {
 
-  if (!ctx.dimensions) {
-    return "Tell me the wall size (e.g. 3 by 2.4).";
-  }
+
 
   const { width, length, height } = ctx.dimensions;
 
@@ -19,7 +19,10 @@ export function paintService(ctx) {
 
   let litersinResponse = result.litresPerCoat.toFixed(1);
 
-  return `You need about ${litersinResponse} litres per coat.`;
+  return buildResponse(
+    knowledge.paintQuantity.responses.result,
+    { litres }
+  );
 
   
 }

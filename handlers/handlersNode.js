@@ -52,7 +52,12 @@ if (ctx.hasDimensions && lastIntent) {
 
   const fn = handlers[ctx.intent] || handlers.unknown;
 
-  ctx.response = fn(ctx, memory);
+ctx.response = fn(ctx, memory);
+
+// 🔹 add soft variation
+if (ctx.intent === "greeting" && memory.getContext("turnCount") > 1) {
+  ctx.response = "How can I help you further?";
+}
 
   return ctx;
 }

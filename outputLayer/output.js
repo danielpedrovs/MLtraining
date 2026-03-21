@@ -1,5 +1,12 @@
+import { language } from "../brain/language/language.js";
+
+function random(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
 export function outputLayer(ctx) {
-  let response = ctx.response;
+
+  let response = ctx.response || "";
 
   const userName = ctx.context?.userName;
 
@@ -8,14 +15,26 @@ export function outputLayer(ctx) {
     response = `${userName}, ${response}`;
   }
 
-  // 🔹 smart hints
+  // 🔹 unknown handling
+ if (ctx.intent === "unknown") {
+  const part1 = buildResponse(knowledge.unknown.responses);
+  const part2 = buildResponse(knowledge.unknown.help);
+
+  return `${part1} ${part2}`;
+}
+
+  // 🔹 guidance for paint
   if (ctx.intent === "paintQuantity" && !ctx.hasDimensions) {
-    response += " You can say something like '3 by 4'.";
+    response += ` ${random(language.suggestions)} '3 by 4'.`;
   }
 
-  if (ctx.intent === "unknown") {
-    response += " Try asking about paint, cost, time or colour.";
-  }
+ 
 
-  return response;
+
+
+if (ctx.intent === "paintQuantity" && !ctx.dimensions) {
+  ctx.response += ` ${random(language.suggestions)} '3 by 4'.`;
+}
+
+ return response;
 }

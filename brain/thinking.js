@@ -14,18 +14,20 @@ export function thinkingLayer(memory, ctx) {
   const tokens = ctx.input.tokens.map(t => t.toLowerCase());
   const text = ctx.input.clean;
 
-  // 🔹 SIGNAL DETECTION (centralised)
-  const { positive, negative } = knowledge;
+const { signals } = patterns;
+
+const positiveKeywords = signals?.positive || [];
+const negativeKeywords = signals?.negative || [];
 
   ctx.signal = null;
 
-  if (tokens.some(t => positive.keywords.includes(t))) {
-    ctx.signal = "positive";
-  }
+if (tokens.some(t => positiveKeywords.includes(t))) {
+  ctx.signal = "positive";
+}
 
-  if (tokens.some(t => negative.keywords.includes(t))) {
-    ctx.signal = "negative";
-  }
+if (tokens.some(t => negativeKeywords.includes(t))) {
+  ctx.signal = "negative";
+}
 
   const isNegative = ctx.signal === "negative";
 
@@ -67,9 +69,7 @@ export function thinkingLayer(memory, ctx) {
     });
   }
 
-  if (knowledge.smallTalk.keywords.some(k => text.includes(k))) {
-  scores["smallTalk"] = (scores["smallTalk"] || 0) + 5;
-}
+  
 
   // 🔹 SORT SCORES
   ctx.scores = Object.entries(scores)

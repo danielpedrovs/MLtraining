@@ -1,5 +1,6 @@
 {
   "intents": {
+
     "paintQuantity": {
       "keywords": ["paint", "painting", "decorate", "decorating", "wall", "walls"],
       "phrases": ["paint a room", "decorate a wall"]
@@ -7,7 +8,7 @@
 
     "costEstimate": {
       "keywords": ["price", "cost", "quote"],
-      "phrases": ["much", "price for"]
+      "phrases": ["how much", "price for"]
     },
 
     "timeEstimate": {
@@ -21,7 +22,7 @@
     },
 
     "greeting": {
-      "keywords": ["hello", "hi", "hey"]
+      "keywords": ["hi", "hello", "hey", "good morning", "good afternoon"]
     },
 
     "goodbye": {
@@ -29,7 +30,7 @@
     },
 
     "thanks": {
-      "keywords": ["thanks", "thank you", "cheers"]
+      "keywords": ["thanks", "thank you", "cheers", "appreciate"]
     },
 
     "smallTalk": {
@@ -37,7 +38,7 @@
     },
 
     "services": {
-      "keywords": ["services", "what do you do", "help", "hire"]
+      "keywords": ["services", "help", "hire", "tenancy", "end of tenancy"]
     },
 
     "crackRepair": {
@@ -49,7 +50,7 @@
     },
 
     "paintCoats": {
-      "keywords": ["coats", "how many coats", "paint coats"]
+      "keywords": ["coats", "how many coats"]
     }
   },
 

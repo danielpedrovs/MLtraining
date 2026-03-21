@@ -1,223 +1,122 @@
-// knowledge.js
-
 export const knowledge = {
-  positive: {
-  keywords: ["yes", "yeah", "yep", "sure", "ok", "okay", "y"]
-},
 
-negative: {
-  keywords: ["no", "nope", "nah", "n","not"]
-},
-services:{
-keywords: [
-"services",
-"what do you do",
-"what can you do",
-"your services",
-"offer",
-"help",
-"hire",
-"what you do"
-],
+  greeting: {
+    responses: [
+      "Hello! How can I help with your painting project?",
+      "Hi there! What are you working on?",
+      "Hey! Need help with painting?"
+    ]
+  },
 
-response: "You can hire me for paint, decorate, fix some cracks, colour advice and so on... Do you have the paint quantity? i can tell you know, just ask me how much paint."
-},
-  
-smallTalk: {
-keywords: [
-"how are you",
-"how are you doing",
-"you ok",
-"how is it going",
-  "hows it going"
-],
+  smallTalk: {
+    responses: [
+      "I'm doing great, thanks! Ready to help.",
+      "All good here! What are you painting?",
+      "Doing well! How can I help?"
+    ]
+  },
 
-response: "I'm doing great, thanks! Ready to help with your painting project."
-},
+  thanks: {
+    responses: [
+      "You're welcome!",
+      "No problem at all.",
+      "Glad I could help!"
+    ]
+  },
 
-thanks: {
-keywords: [
-"thanks",
-"thank you",
-"cheers"
-],
+  goodbye: {
+    responses: [
+      "Goodbye! Good luck with your project 🎨",
+      "See you! Let me know if you need help again."
+    ]
+  },
 
-response: "You're welcome! Let me know if you need anything else."
-},
+  services: {
+    responses: [
+      "I can help with painting, decorating, crack repairs and colour advice.",
+      "I offer paint estimates, repairs and colour suggestions. What do you need?"
+    ]
+  },
 
-goodbye: {
-keywords: [
-"bye",
-"goodbye",
-"see you"
-],
+  paintQuantity: {
+    responses: {
+      ask: [
+        "Tell me the wall size (e.g. 3 by 2.4).",
+        "I need the dimensions first. Try something like 3 by 4."
+      ],
+      result: [
+        "You need about {litres} litres per coat.",
+        "For this area, around {litres} litres per coat will be enough."
+      ]
+    }
+  },
 
-response: "Goodbye! Good luck with your project 🎨"
-},
-  
-greeting: {
-keywords: [
-"hi",
-"hello",
-"hey",
-"good morning",
-"good afternoon",
-],
+  costEstimate: {
+    responses: [
+      "I can estimate labour cost if you share dimensions like 5 by 3 metres.",
+      "Tell me the size and I’ll estimate the cost."
+    ]
+  },
 
-response: "Hello! How can I help with your painting project?"
-},
+  timeEstimate: {
+    responses: [
+      "A single wall takes around 2–4 hours.",
+      "A standard room usually takes 1–2 days including preparation."
+    ]
+  },
 
-crackRepair: {
-keywords: [
-"crack",
-"wall crack",
-"repair crack"
-],
+  colourAdvice: {
+    responses: [
+      "I can help you choose colours 🎨 Which room are you painting?",
+      "Let’s pick colours — what room is it?"
+    ]
+  },
 
-materials: [
-"Wall filler",
-"Putty knife",
-"120 grit sandpaper",
-"Primer",
-"Interior paint"
-],
+  paintCoats: {
+    responses: [
+      "Usually 2 coats are recommended.",
+      "You may need 2–3 coats depending on colour change."
+    ]
+  },
 
-steps: [
-"Open the crack slightly",
-"Remove dust from the crack",
-"Apply wall filler with a putty knife",
-"Let the filler dry completely",
-"Sand smooth",
-"Apply primer",
-"Paint two coats"
-]
-},
+  crackRepair: {
+    responses: [
+      "To fix a crack: apply filler, sand smooth, prime and repaint."
+    ],
+    steps: [
+      "Open the crack slightly",
+      "Clean dust",
+      "Apply filler",
+      "Let dry",
+      "Sand smooth",
+      "Prime and paint"
+    ]
+  },
 
-peelingPaint: {
-keywords: [
-"peeling",
-"peeling paint",
-"paint peeling"
-],
+  peelingPaint: {
+    responses: [
+      "Scrape loose paint, sand, prime and repaint."
+    ]
+  },
 
+  unknown: {
+    responses: [
+      "I might have misunderstood.",
+      "Sorry, I didn't catch that.",
+      "Not sure I got that right."
+    ],
+    help: [
+      "You can ask about paint, cost, time or colour.",
+      "Try asking about paint quantity or colour ideas."
+    ]
+  },
 
-materials: [
-"Paint scraper",
-"Sandpaper",
-"Primer",
-"Interior paint"
-],
-
-steps: [
-"Scrape loose paint",
-"Sand the surface",
-"Clean the dust",
-"Apply primer",
-"Paint two coats"
-]
-},
-
-paintCoats: {
-  keywords: [
-    "coats",
-    "how many coats",
-    "paint coats",
-    "number of coats",
-    "coats needed"
-  ],
-
-  response:
-    "For most walls, 2 coats are recommended for a solid and even finish. If the colour change is strong (e.g. dark to light), 3 coats may be needed."
-},
-
-colourAdvice: {
-  keywords: [
-    "colour",
-    "color",
-    "best paint colour",
-    "paint color",
-    "dulux",
-    "colour ideas",
-    "paint ideas"
-  ],
-
-  response:
-    "I can help you choose the best colours 🎨 Lets start — which room are you painting?"
-},
-
-paintQuantity: {
-keywords: [
-  "decorate",
-"paint",
-"how much paint",
-"paint needed",
-"litres of paint",
-"paint for",
-"paint my flat",
-"flat",
-"bedroom"
-],
-
-response:
-"One litre of paint usually covers around 10 square meters depending on the surface."
-},
-  
-costEstimate: {
-keywords: [
-"cost",
-"price",
-"quote",
-"labour cost",
-"how much will it cost",
-"estimate cost",
-"cost to paint"
-],
-
-response:
-"I can estimate labour cost if you share dimensions like 5 by 3 metres. You can also include a rate per m2."
-},
-
-timeEstimate: {
-keywords: [
-"time",
-"hours",
-"long",
-"take",
-"duration",
-"estimate",
-"how long",
-"how many hours"
-],
-
-response:
-"A single wall normally takes 2–4 hours including preparation and two coats. standard room usually takes 1–2 days including preparation and painting."
-},
-  // 🎨 NEW — correctly placed inside object
-colourSuggestions: {
-
-    living_room: {
-      neutral: ["Warm white", "Soft grey", "Beige"],
-      bright: ["Olive green", "Navy feature wall"],
-      finish: "Matt or eggshell"
-    },
-
-    kitchen: {
-      neutral: ["White", "Light grey"],
-      bright: ["Sage green"],
-      finish: "Satin (easy to clean)"
-    },
-
-    bathroom: {
-      neutral: ["White", "Light grey", "Soft blue"],
-      finish: "Moisture resistant paint"
-    },
-
+  colourSuggestions: {
     bedroom: {
       neutral: ["Warm white", "Light beige"],
       bright: ["Soft blue", "Dusty pink"],
       finish: "Matt"
     }
-
-}
+  }
 
 };

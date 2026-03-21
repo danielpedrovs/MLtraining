@@ -27,9 +27,9 @@
   },
   "lastActivation": [],
   "context": {
-    "lastIntent": "smallTalk",
-    "lastTopic": "smallTalk",
-    "turnCount": 614,
+    "lastIntent": "greeting",
+    "lastTopic": "greeting",
+    "turnCount": 761,
     "askedName": true,
     "confirmingIntent": true,
     "userName": "Daniel"
