@@ -1,5 +1,7 @@
 export function extractDimensions(text){
 
+    if (typeof text !== "string") return null; 
+    
   text = text.toLowerCase();
 
   let dims = {};

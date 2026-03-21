@@ -1,17 +1,21 @@
 import { handlePaintFlow } from "../flows/paintFlows.js";
+import { calculatePaint } from "../domain/calculator.js";
 import { session } from "../core/session.js";
 
-export function paintService(message) {
-  const result = handlePaintFlow(message, session);
+export function paintService(ctx) {
 
-  if (typeof result === "string") return result;
+  if (!ctx.dimensions) {
+    return "Tell me the wall size (e.g. 3 by 2.4).";
+  }
 
-  return `Paintable surfaces:
+  const { width, length, height } = ctx.dimensions;
 
-walls: ${result.wallsArea.toFixed(1)} m²
-ceiling: ${result.ceilingArea.toFixed(1)} m²
-total: ${result.totalArea.toFixed(1)} m²
+  const result = calculatePaint({
+    width,
+    length,
+    height,
+    includeCeiling: ctx.includeCeiling ?? true
+  });
 
-You need:
-• ${result.litresPerCoat.toFixed(1)}L per coat`;
+  return `You need about ${result.litresPerCoat.toFixed(1)} litres per coat.`;
 }

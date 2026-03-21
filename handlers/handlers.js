@@ -1,11 +1,9 @@
 import { responses } from "../data/responses.js";
 import { knowledge } from "../data/knowledge.js";
-
 import { costService } from "../services/costServices.js";
 import { paintService } from "../services/paintServices.js";
 import { problemService } from "../services/problemservices.js";
 import { unknownService } from "../services/unkownServices.js";
-
 import { handleColourFlow } from "../core/colourflow/colourflow.js";
 
 
@@ -13,11 +11,11 @@ export const handlers = {
 
   greeting: () => responses.greeting,
 
-  colour_suggestion: (message) => handleColourFlow(message),
+  colour_suggestion: (ctx) => handleColourFlow(ctx),
 
-  paintQuantity: (message) => paintService(message),
+  paintQuantity: (ctx) => paintService(ctx),
 
-  costEstimate: (message) => costService(message),
+  costEstimate: (ctx) => costService(ctx),
 
   timeEstimate: () => responses.timeEstimate,
 
@@ -39,6 +37,6 @@ paintQuantity_no: () => {
   return "Alright, excluding ceiling. Calculating walls only...";
 },
 
-  unknown: (message) => unknownService(message)
+  unknown: (ctx) => unknownService(ctx.input)
 };
 

@@ -1,7 +1,22 @@
 export function intentNode(ctx) {
-  const top = ctx.scores?.[0];
+  const scores = ctx.scores;
 
-  if (!top || top.score < 2) {
+  if (!scores || scores.length === 0) {
+    ctx.intent = "unknown";
+    return ctx;
+  }
+
+  const top = scores[0];
+  const second = scores[1];
+
+  // weak score
+  if (!top || top.score < 1) {
+    ctx.intent = "unknown";
+    return ctx;
+  }
+
+  // 🔥 NEW: ambiguity check
+  if (second && (top.score - second.score < 1)) {
     ctx.intent = "unknown";
     return ctx;
   }

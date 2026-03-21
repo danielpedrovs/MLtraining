@@ -4,20 +4,57 @@
       "keywords": ["paint", "painting", "decorate", "decorating", "wall", "walls"],
       "phrases": ["paint a room", "decorate a wall"]
     },
+
     "costEstimate": {
       "keywords": ["price", "cost", "quote"],
       "phrases": ["how much", "price for"]
     },
+
     "timeEstimate": {
       "keywords": ["time", "long", "duration"],
       "phrases": ["how long"]
     },
-    "greeting": {
-      "keywords": ["hello", "hi"]
+
+    "colourAdvice": {
+      "keywords": ["colour", "color", "ideas", "dulux"],
+      "phrases": ["colour ideas", "paint colour"]
     },
-    
-    "dimensions": {
-      "keywords": ["1", "2", "3", "4","5"]
+
+    "greeting": {
+      "keywords": ["hello", "hi", "hey"]
+    },
+
+    "goodbye": {
+      "keywords": ["bye", "goodbye", "see you"]
+    },
+
+    "thanks": {
+      "keywords": ["thanks", "thank you", "cheers"]
+    },
+
+    "smallTalk": {
+      "keywords": ["how are you", "how are you doing", "you ok", "hows it going"]
+    },
+
+    "services": {
+      "keywords": ["services", "what do you do", "help", "hire"]
+    },
+
+    "crackRepair": {
+      "keywords": ["crack", "wall crack", "repair crack"]
+    },
+
+    "peelingPaint": {
+      "keywords": ["peeling", "peeling paint"]
+    },
+
+    "paintCoats": {
+      "keywords": ["coats", "how many coats", "paint coats"]
     }
+  },
+
+  "signals": {
+    "positive": ["yes", "yeah", "yep", "sure", "ok", "okay", "y"],
+    "negative": ["no", "nope", "nah", "n", "not"]
   }
 }

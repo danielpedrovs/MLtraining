@@ -1,19 +1,36 @@
-export function calculatePaint({ width, length, height, walls, includeCeiling }) {
+export function calculatePaint({
+  width,
+  length,
+  height,
+  walls,
+  includeCeiling
+}) {
+  // defaults
+  width = Number(width);
+  length = Number(length) || width;
+  height = Number(height) || 2.4;
+
+  if (!width || !height) {
+    return {
+      error: "Invalid dimensions"
+    };
+  }
 
   let wallsArea;
 
-  if(walls){
+  if (typeof walls === "number") {
     wallsArea = width * height * walls;
   } else {
-    let perimeter = 2 * (width + length);
+    const perimeter = 2 * (width + length);
     wallsArea = perimeter * height;
   }
 
-  let ceilingArea = includeCeiling ? width * length : 0;
+  const ceilingArea = includeCeiling ? width * length : 0;
 
-  let totalArea = wallsArea + ceilingArea;
+  const totalArea = wallsArea + ceilingArea;
 
-  let litresPerCoat = totalArea / 10;
+  const coverage = 10; // m² per litre
+  const litresPerCoat = totalArea / coverage;
 
   return {
     wallsArea,

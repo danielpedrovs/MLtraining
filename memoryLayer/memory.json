@@ -30,6 +30,11 @@
   },
   "lastActivation": [],
   "context": {
-    "lastIntent": "unknown"
+    "lastIntent": "timeEstimate",
+    "lastTopic": "timeEstimate",
+    "turnCount": 193,
+    "askedName": true,
+    "confirmingIntent": true,
+    "userName": "Hi"
   }
 }

@@ -1,6 +1,13 @@
 // knowledge.js
 
 export const knowledge = {
+  positive: {
+  keywords: ["yes", "yeah", "yep", "sure", "ok", "okay", "y"]
+},
+
+negative: {
+  keywords: ["no", "nope", "nah", "n","not"]
+},
 services:{
 keywords: [
 "services",
@@ -54,7 +61,7 @@ keywords: [
 "hello",
 "hey",
 "good morning",
-"good afternoon"
+"good afternoon",
 ],
 
 response: "Hello! How can I help with your painting project?"
@@ -92,6 +99,7 @@ keywords: [
 "peeling paint",
 "paint peeling"
 ],
+
 
 materials: [
 "Paint scraper",

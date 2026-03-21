@@ -17,6 +17,15 @@ export function handlePaintFlow(message, session){
   if(session.includeCeiling === null){
     return "Do you want to include the ceiling?";
   }
+const msg = message.toLowerCase();
+
+if (msg.includes("yes")) {
+  session.includeCeiling = true;
+}
+
+if (msg.includes("no")) {
+  session.includeCeiling = false;
+}
 
   let { width, length, height, walls } = session.dimensions;
 

@@ -1,4 +1,6 @@
 export function evaluationNode(ctx) {
+   console.log("🧪 EVALUATION RUNNING");
+
   // default assumption
   ctx.correct = true;
 
@@ -12,5 +14,7 @@ export function evaluationNode(ctx) {
     ctx.correct = false;
   }
 
+  console.log("EVALUATION RESULT:", ctx.correct);
+  
   return ctx;
 }

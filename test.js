@@ -5,11 +5,16 @@ import { handlers } from "./handlers/handlers.js";
 const memory = new GraphMemory();
 
 const tests = [
+   "hello",
+   "Daniel",
   "how much to paint a room",
+  "3 by 4",
+  "no time estimation",
+  "colour suggestions",
   "how long does it take",
-  "paint wall white",
-  "price for painting",
-  "hello", "decorate", "3 by 4", "paint a room 3 by 4","no","yes","no", "hello", "how are you doing?"
+  "hello", "decorate","Hi", 
+  "3 by 4", "paint a room 3 by 4", 
+  "how are you doing?", 
 ];
 
 tests.forEach(input => {
@@ -20,9 +25,9 @@ tests.forEach(input => {
   console.log("AI:", response);
   console.log("------------------------");
 });
-
+/*
 console.log("DEBUG:", {
   intent: ctx.intent,
   score: ctx.scores?.[0],
   correct: ctx.correct
-});
+});*/

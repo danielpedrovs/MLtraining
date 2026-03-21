@@ -2,6 +2,7 @@ import fs from "fs";
 import { MemoryInterface } from "./memoInterface.js";
 
 export class GraphMemory extends MemoryInterface {
+
   constructor() {
     super();
 
@@ -36,27 +37,32 @@ export class GraphMemory extends MemoryInterface {
   this.memory.associations[token][intent] += value;
   this.save(); // 🔥 persist
 }
- save() {
-    fs.writeFileSync(this.filePath, JSON.stringify(this.memory, null, 2));
+
+getContext(key) {
+  if (!key) return this.memory.context;
+  return this.memory.context[key];
+}
+
+setContext(key, value) {
+
+  // allow primitives only
+  const allowedTypes = ["string", "number", "boolean"];
+
+  if (!allowedTypes.includes(typeof value)) {
+    console.warn(`⚠️ Skipping non-serializable context: ${key}`);
+    return;
   }
 
-  getLastActivation() {
-    return this.memory.lastActivation;
-  }
+  this.memory.context[key] = value;
+  this.save();
+}
+  save() {
+  fs.writeFileSync(
+    this.filePath,
+    JSON.stringify(this.memory, null, 2)
+  );
+}
 
-  setLastActivation(nodes) {
-    this.memory.lastActivation = nodes;
-    this.save();
-  }
-
-  getContext() {
-    return this.memory.context;
-  }
-
-  setContext(key, value) {
-   this.memory.context[key] = value;
-    this.save();
-  }
 }
 
 
